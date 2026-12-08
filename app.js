@@ -192,7 +192,7 @@
       })
       .then(function () { showSuccess(payload); })
       .catch(function (err) {
-        console.error(err);
+        console.error("Clinch form: submission to " + config.endpoint + " failed:", err);
         formMsg.textContent = "Sorry, we couldn't submit your registration. Please try again in a moment.";
       })
       .finally(function () { setLoading(false); });
