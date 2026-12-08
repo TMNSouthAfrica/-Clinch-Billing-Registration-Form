@@ -1,0 +1,67 @@
+/* Extra styles for the Platform Configuration form (builds on ../styles.css) */
+
+input[type="url"], textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  padding: 14px 16px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--white);
+  transition: border-color .15s, box-shadow .15s;
+}
+textarea { resize: vertical; min-height: 88px; line-height: 1.5; }
+input[type="url"]:hover, textarea:hover { border-color: #cbd5e1; }
+input[type="url"]:focus, textarea:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(51,181,255,.18); }
+textarea::placeholder { color: #a0aab8; }
+
+.field > .label { display: block; font-family: var(--font-head); font-weight: 700; font-size: 15px; margin-bottom: 4px; color: var(--ink); }
+.sublabel { display: block; font-family: var(--font-head); font-weight: 700; font-size: 14px; margin: 16px 0 6px; color: var(--ink); }
+.help strong { color: var(--ink); font-weight: 600; }
+
+/* Radio choices */
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choice {
+  display: flex; align-items: center; gap: 12px; padding: 14px 16px; cursor: pointer;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--white);
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.choice:hover { border-color: #cbd5e1; }
+.choice input { width: 20px; height: 20px; margin: 0; accent-color: var(--green-2); flex: none; }
+.choice strong { font-weight: 600; }
+.choice:has(input:checked) { border-color: var(--green-2); background: rgba(0,230,118,.07); }
+.choice:has(input:focus-visible) { box-shadow: 0 0 0 4px rgba(51,181,255,.25); }
+
+/* Logo drop zone */
+.drop {
+  position: relative; display: block; cursor: pointer; border: 2px dashed #cbd5e1; border-radius: 16px;
+  background: var(--surface); padding: 28px 20px; text-align: center;
+  transition: border-color .15s, background .15s, box-shadow .15s;
+}
+.drop:hover, .drop.is-over { border-color: var(--blue); background: rgba(51,181,255,.06); }
+.drop:focus-within { border-color: var(--blue); box-shadow: 0 0 0 4px rgba(51,181,255,.18); }
+.drop input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.drop__empty { display: grid; justify-items: center; gap: 6px; pointer-events: none; }
+.drop__empty svg { width: 34px; height: 34px; color: var(--blue-dark); }
+.drop__empty strong { font-family: var(--font-head); font-weight: 800; font-size: 16px; }
+.drop__empty u { color: var(--blue-dark); text-underline-offset: 3px; }
+.drop__empty small, .drop__meta small { color: var(--muted); font-size: 13.5px; }
+.drop__filled { display: flex; align-items: center; gap: 20px; text-align: left; pointer-events: none; }
+.drop__filled[hidden] { display: none !important; }
+.drop__meta { display: grid; gap: 2px; min-width: 0; }
+.drop__meta strong { font-family: var(--font-head); font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drop__swap { color: var(--blue-dark) !important; font-weight: 500; }
+.preview {
+  flex: none; width: 96px; height: 96px; border-radius: 50%; overflow: hidden; background: var(--white);
+  box-shadow: 0 0 0 3px var(--white), 0 0 0 5px var(--green-2), 0 10px 24px -10px rgba(0,31,63,.4);
+}
+.preview img { width: 100%; height: 100%; object-fit: cover; }
+.field.is-valid .drop { border-style: solid; border-color: rgba(0,199,87,.6); background: var(--white); }
+.field.is-invalid .drop { border-color: var(--danger); }
+.field.is-invalid .choice { border-color: var(--danger); }
+.warn { margin: 8px 0 0; font-size: 13.5px; color: #92400e; background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 12px; }
+.warn:empty { display: none; }
+
+.summary .summary__logo { justify-content: center; }
+.summary .summary__logo img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px var(--green-2); }
+
+@media (max-width: 640px) {
+  .choices { grid-template-columns: 1fr; }
+  .drop__filled { flex-direction: column; text-align: center; }
+  .drop__meta { justify-items: center; }
+}
