@@ -64,7 +64,8 @@ python3 -m http.server 8000
 # Clinch – Platform Configuration Form (`/platform-configuration/`)
 
 A second landing page that replaces the monday.com WorkForm "Clinch Platform Configuration Form".
-It reuses the root `styles.css` and `assets/`, plus its own `platform.css`.
+The folder is self-contained (its own copy of `styles.css` and `assets/`, plus `platform.css`), so it
+can be deployed on its own: in Vercel, set the project's **Root Directory** to `platform-configuration`.
 
 | File | Purpose |
 | --- | --- |
