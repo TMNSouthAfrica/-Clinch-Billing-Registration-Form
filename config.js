@@ -1,7 +1,5 @@
-// Where the form sends submissions.
-// Default: the bundled serverless function at /api/submit, which creates an item
-// on the "💶Clinch Billing Registration Form" monday.com board.
-// You can point this at any webhook (Make, Zapier, Pabbly, n8n…) that accepts JSON.
+// Where the form sends submissions (JSON POST).
+// Pabbly Connect webhook: the workflow there routes the data onward (e.g. to monday.com).
 window.CLINCH_FORM_CONFIG = {
-  endpoint: "/api/submit"
+  endpoint: "https://connect.pabbly.com/webhook-listener/webhook/IjU3NmQwNTZhMDYzMDA0MzQ1MjZiIg_3D_3D_pc/IjU3NjcwNTZhMDYzNDA0MzU1MjZkNTUzNzUxM2Ei_pc"
 };

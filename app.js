@@ -170,9 +170,13 @@
       city: val("city"),
       province: val("province"),
       postalCode: val("postalCode"),
-      website: val("website"), // honeypot
+      fullAddress: [val("street"), val("street2"), val("city"), val("province"), val("postalCode")].filter(Boolean).join(", "),
+      formName: "Clinch Account & Billing Registration",
       submittedAt: new Date().toISOString()
     };
+
+    // Honeypot: bots fill the hidden field. Show success but send nothing.
+    if (val("website")) { showSuccess(payload); return; }
 
     setLoading(true);
     fetch(config.endpoint, {
