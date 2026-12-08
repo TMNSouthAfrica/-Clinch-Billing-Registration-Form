@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Account &amp; Billing Registration | Clinch</title>
+  <meta name="description" content="Welcome to Clinch. Share your business details so our team can set up your profile and generate your invoice.">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a href="https://clinchsa.co.za/" class="logo" aria-label="Clinch home">
+        <img src="assets/clinch-logo.webp" alt="Clinch, Chats to Checkouts" width="168" height="68">
+      </a>
+      <span class="secure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.6-4.6 1.4 1.4-6 6Z"/></svg>Secure registration</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro / pre-submission view -->
+    <section class="hero" id="intro">
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <span class="pill"><span class="pill__tag">STEP 1</span>Account &amp; Billing Registration</span>
+          <h1>Welcome to Clinch.<br><span class="grad">Let's get you set up.</span></h1>
+          <p class="lead">Let's get your account officially set up. Share your business details below so our team can prepare your profile and generate your invoice.</p>
+          <div class="hero__actions">
+            <a href="#registration" class="btn btn--navy" id="startBtn">Let's Get Started
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h12m-5-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <span class="hint">Takes about 3 minutes</span>
+          </div>
+        </div>
+        <ul class="hero__steps" aria-label="What we'll ask for">
+          <li><span class="num">1</span><div><strong>Company details</strong><small>Invoice name &amp; VAT number</small></div></li>
+          <li><span class="num">2</span><div><strong>Main contact</strong><small>Who we work with day to day</small></div></li>
+          <li><span class="num">3</span><div><strong>Accounts contact</strong><small>Who receives your invoices</small></div></li>
+          <li><span class="num">4</span><div><strong>Billing address</strong><small>Physical address for invoicing</small></div></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Form -->
+    <section class="form-section" id="registration">
+      <div class="wrap wrap--narrow">
+        <div class="progress" aria-hidden="true">
+          <div class="progress__bar"><span id="progressFill"></span></div>
+          <span class="progress__label"><span id="progressPct">0</span>% complete</span>
+        </div>
+
+        <form id="billingForm" class="card" novalidate>
+          <div class="card__head">
+            <h2>Billing Registration Form</h2>
+            <p>Fields marked <span class="req">*</span> are required. Your progress is saved on this device as you type.</p>
+          </div>
+
+          <!-- 1. Company -->
+          <fieldset class="group">
+            <legend><span class="num">1</span>Company details</legend>
+            <div class="field">
+              <label for="companyName">Company Name To Appear On Your Invoice <span class="req">*</span></label>
+              <p class="help" id="companyName-help">This will be shown on your invoice.</p>
+              <input id="companyName" name="companyName" type="text" autocomplete="organization" required aria-describedby="companyName-help">
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="vatNumber">Company VAT Number <span class="req">*</span></label>
+              <p class="help" id="vatNumber-help">Your 10-digit SARS VAT number. Type "N/A" if you are not VAT registered.</p>
+              <input id="vatNumber" name="vatNumber" type="text" inputmode="text" required aria-describedby="vatNumber-help">
+              <p class="error" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <!-- 2. Main contact -->
+          <fieldset class="group">
+            <legend><span class="num">2</span>Main contact</legend>
+            <div class="field">
+              <label for="mainName">Main Contact Person Name &amp; Surname <span class="req">*</span></label>
+              <p class="help" id="mainName-help">Your primary contact person at the business.</p>
+              <input id="mainName" name="mainName" type="text" autocomplete="name" required aria-describedby="mainName-help">
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="mainEmail">Main Contact Email <span class="req">*</span></label>
+                <p class="help" id="mainEmail-help">Used for communication.</p>
+                <input id="mainEmail" name="mainEmail" type="email" autocomplete="email" required aria-describedby="mainEmail-help">
+                <p class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="mainPhone">Main Contact Mobile Number <span class="req">*</span></label>
+                <p class="help" id="mainPhone-help">Mobile number for your main contact.</p>
+                <div class="phone"><span class="phone__cc">🇿🇦 +27</span><input id="mainPhone" name="mainPhone" type="tel" autocomplete="tel-national" placeholder="82 123 4567" required aria-describedby="mainPhone-help"></div>
+                <p class="error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 3. Accounts contact -->
+          <fieldset class="group">
+            <legend><span class="num">3</span>Accounts contact</legend>
+            <label class="check">
+              <input type="checkbox" id="sameAsMain">
+              <span>Same as main contact</span>
+            </label>
+            <div class="field">
+              <label for="accName">Accounts Contact Name &amp; Surname <span class="req">*</span></label>
+              <p class="help" id="accName-help">The person responsible for paying invoices.</p>
+              <input id="accName" name="accName" type="text" required aria-describedby="accName-help">
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <div class="row">
+              <div class="field">
+                <label for="accEmail">Accounts Email <span class="req">*</span></label>
+                <p class="help" id="accEmail-help">For billing communications.</p>
+                <input id="accEmail" name="accEmail" type="email" required aria-describedby="accEmail-help">
+                <p class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="accPhone">Accounts Phone Number <span class="req">*</span></label>
+                <p class="help" id="accPhone-help">Direct number for your billing contact.</p>
+                <div class="phone"><span class="phone__cc">🇿🇦 +27</span><input id="accPhone" name="accPhone" type="tel" placeholder="21 123 4567" required aria-describedby="accPhone-help"></div>
+                <p class="error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 4. Address -->
+          <fieldset class="group">
+            <legend><span class="num">4</span>Billing address</legend>
+            <div class="field">
+              <label for="street">Street Address <span class="req">*</span></label>
+              <p class="help" id="street-help">The physical address where invoices should be sent.</p>
+              <input id="street" name="street" type="text" autocomplete="address-line1" required aria-describedby="street-help">
+              <p class="error" aria-live="polite"></p>
+            </div>
+            <div class="field">
+              <label for="street2">Street Address Line 2 <span class="opt">(optional)</span></label>
+              <p class="help" id="street2-help">Apartment, suite, unit, building, floor, etc.</p>
+              <input id="street2" name="street2" type="text" autocomplete="address-line2" aria-describedby="street2-help">
+            </div>
+            <div class="row row--3">
+              <div class="field">
+                <label for="city">City <span class="req">*</span></label>
+                <input id="city" name="city" type="text" autocomplete="address-level2" required>
+                <p class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="province">Province <span class="req">*</span></label>
+                <select id="province" name="province" autocomplete="address-level1" required>
+                  <option value="">Select…</option>
+                  <option>Eastern Cape</option>
+                  <option>Free State</option>
+                  <option>Gauteng</option>
+                  <option>KwaZulu-Natal</option>
+                  <option>Limpopo</option>
+                  <option>Mpumalanga</option>
+                  <option>North West</option>
+                  <option>Northern Cape</option>
+                  <option>Western Cape</option>
+                </select>
+                <p class="error" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="postalCode">Postal Code <span class="req">*</span></label>
+                <input id="postalCode" name="postalCode" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" required>
+                <p class="error" aria-live="polite"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Honeypot (spam trap) -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-foot">
+            <p class="form-msg" id="formMsg" role="alert"></p>
+            <button type="submit" class="btn btn--green btn--block" id="submitBtn">
+              <span class="btn__text">Submit registration</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="fine">By submitting, you confirm these details are correct and may be used to set up your Clinch account and invoices.</p>
+          </div>
+        </form>
+
+        <!-- After-submission view -->
+        <div class="card success" id="success" hidden tabindex="-1">
+          <div class="success__icon" aria-hidden="true">
+            <svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="m15 27 7 7 15-15"/></svg>
+          </div>
+          <h2>You're all set!</h2>
+          <p>Thanks, <strong id="successName">there</strong>. We've received your billing details. Our team will prepare your profile and send your invoice to <strong id="successEmail"></strong>.</p>
+          <div class="summary" id="summary"></div>
+          <a href="https://clinchsa.co.za/" class="btn btn--navy">Back to Clinch</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Clinch · Chats to Checkouts</span>
+      <a href="https://clinchsa.co.za/">clinchsa.co.za</a>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
